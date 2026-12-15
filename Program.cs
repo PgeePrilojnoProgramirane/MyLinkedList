@@ -18,11 +18,10 @@ namespace MyLinkedList
             l1.AddLast(22);
             Console.WriteLine("........................");
             l1.Print();
-           
             Console.WriteLine("........................");
-
-            Console.WriteLine(l1[2]);
-            l1[3] = 100;
+            Console.WriteLine(l1[3]);
+            Console.WriteLine("........................");
+            l1.Reverse();
             l1.Print();
         }
     }

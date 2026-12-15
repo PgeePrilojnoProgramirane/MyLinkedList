@@ -151,5 +151,42 @@ namespace MyLinkedList
                 current.item=value;
             }
         }
+        public void InsertAt(int index, int item)
+        {
+            if (index < 0 || index > size) throw new IndexOutOfRangeException();
+            Node node = new Node(item);
+            if (index == 0)
+            {
+                AddFirst(item);
+                return;
+            }
+            if (index == size)
+            {
+                AddLast(item);
+                return;
+            }
+            Node current = first;
+            for (int i = 0; i < index - 1; i++)
+            {
+                current = current.next;
+            }
+            node.next = current.next;
+            current.next = node;
+            size++;
+        }
+        public void Reverse()
+        {
+            if (IsEmpty()) throw new InvalidOperationException();
+            MyLinkedList l=new MyLinkedList();
+            Node current = first;
+            while (current != null)
+            {
+                l.AddFirst(current.item);
+                current = current.next;
+            }
+            first = l.first;
+            last = l.last;
+
+        }
     }
 }
